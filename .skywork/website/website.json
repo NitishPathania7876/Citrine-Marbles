@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "kind": "websiteBinding",
+  "website_id": "01a09516-0739-7a21-b6c4-da1ce9417e7d",
+  "source_dir": ".",
+  "source_type": "self-host",
+  "framework": "hono",
+  "manifest_path": ".skywork/website.json",
+  "authority": "bindingHint"
+}

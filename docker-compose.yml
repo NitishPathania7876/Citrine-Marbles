@@ -1,0 +1,46 @@
+services:
+  sqld:
+    image: ghcr.io/tursodatabase/libsql-server:latest
+    command:
+      - sqld
+      - --db-path
+      - /var/lib/sqld/data.sqld
+      - --http-listen-addr
+      - 0.0.0.0:8080
+      - --enable-http-console
+    ports:
+      - "8080:8080"
+    volumes:
+      - sqld_data:/var/lib/sqld
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    depends_on:
+      - sqld
+    ports:
+      - "9901:9901"
+    environment:
+      NODE_ENV: production
+      PORT: "9901"
+      DATABASE_URL: http://sqld:8080
+      DATABASE_AUTH_TOKEN: ${DATABASE_AUTH_TOKEN:-local-dev-token}
+      DATABASE_NAMESPACE: ${DATABASE_NAMESPACE:-local}
+      BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-dev-better-auth-secret-change-before-production}
+      BETTER_AUTH_URL: http://localhost:9901/api/auth
+      ALLOWED_ORIGINS: http://localhost:3100,http://localhost:8080
+
+  web:
+    build:
+      context: .
+      dockerfile: apps/client/Dockerfile
+    depends_on:
+      - api
+    ports:
+      - "3100:8080"
+    volumes:
+      - ./docker/app-config.local.js:/usr/share/nginx/html/app-config.js:ro
+
+volumes:
+  sqld_data:

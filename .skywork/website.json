@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 5,
+  "manifestSchemaVersion": "website-manifest-v5",
+  "verifyContractVersion": "website-verify-local-v4",
+  "kind": "website",
+  "websiteId": "01a09516-0739-7a21-b6c4-da1ce9417e7d",
+  "projectType": "fullStack",
+  "layout": "selfHostClient",
+  "template": {
+    "id": "self-host",
+    "version": "prod_selfhost"
+  },
+  "build": {
+    "command": "pnpm --filter client build",
+    "distDir": "apps/client/dist"
+  },
+  "backend": {
+    "enabled": true,
+    "runtime": "node",
+    "framework": "hono",
+    "buildCommand": "SERVER_BUILD_TARGET=web pnpm --filter server build",
+    "startCommand": "npm start",
+    "port": 3000,
+    "database": "libsql",
+    "healthPath": "/api/health",
+    "migrationsDir": "apps/server/migrations"
+  },
+  "deployment": {
+    "target": "skybase"
+  },
+  "capabilities": {},
+  "backendBaseline": {
+    "fingerprint": "01a6e78c7e6dd99252f3f1ab846463b3339ddf00f1a9880930a1d3a4d100563d",
+    "paths": [
+      "apps/server/_core",
+      "apps/server/db",
+      "apps/server/middlewares",
+      "apps/server/routes",
+      "apps/server/services",
+      "apps/server/migrations",
+      "apps/server/package.json",
+      "apps/server/vite.config.ts",
+      "apps/server/tsconfig.json",
+      "packages/shared"
+    ]
+  },
+  "repository": {
+    "initId": "fd649cee-2fdc-4efc-bf56-9dc8f95c14fe",
+    "state": "active",
+    "repositoryId": 292349,
+    "owner": "prod_9102679542084481803",
+    "name": "01a09516-0739-7a21-b6c4-da1ce9417e7d",
+    "host": "gitea.skywork.ai",
+    "webUrl": "https://gitea.skywork.ai/prod_9102679542084481803/01a09516-0739-7a21-b6c4-da1ce9417e7d",
+    "sshUrl": "ssh://git@gitea.skywork.ai/prod_9102679542084481803/01a09516-0739-7a21-b6c4-da1ce9417e7d.git",
+    "cloneUrl": "https://gitea.skywork.ai/prod_9102679542084481803/01a09516-0739-7a21-b6c4-da1ce9417e7d.git",
+    "initialCommitId": "fe21dd6a48abd885d713d6c895f039d88f4763b9"
+  },
+  "routeInventory": {},
+  "receipt": {
+    "status": "active",
+    "activeReceiptDigest": "bca728a7b6738e2eacfe80b4808fb5d9ea63985dbfbc7d0c70829f76eb3a5a8a"
+  }
+}
