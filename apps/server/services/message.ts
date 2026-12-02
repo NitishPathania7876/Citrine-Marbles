@@ -98,7 +98,64 @@ export async function sendTemplateEmail(input: TemplateEmailInput) {
   return postMessage("/api/v1/website/message/email/template/send", body);
 }
 
+async function sendVerificationCodeViaResend(input: SendEmailInput) {
+  const brand = input.siteName && input.siteName !== "Website" ? input.siteName : "Citrine Marbles";
+  const subject = `${brand} verification code: ${input.code}`;
+  const text = `Your ${brand} verification code is ${input.code}. It expires in ${input.expiresInMinutes} minutes.`;
+  const html = [
+    `<div style="font-family:Georgia,serif;background:#121212;color:#F8F6F2;padding:32px 24px;max-width:480px;margin:0 auto;border:1px solid rgba(200,164,93,0.35);">`,
+    `<p style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#C8A45D;margin:0 0 12px;">${escapeHtml(brand)}</p>`,
+    `<h1 style="font-size:24px;font-weight:500;margin:0 0 16px;color:#F8F6F2;">Verify your email</h1>`,
+    `<p style="font-family:Arial,sans-serif;font-size:14px;line-height:1.6;color:#D6D0C4;margin:0 0 24px;">Enter this 6-digit verification code to complete your account setup:</p>`,
+    `<div style="font-family:monospace;font-size:32px;letter-spacing:0.28em;font-weight:700;color:#C8A45D;background:#1B1A17;padding:16px 20px;text-align:center;border:1px solid rgba(200,164,93,0.3);margin:0 0 24px;">${escapeHtml(input.code)}</div>`,
+    `<p style="font-family:Arial,sans-serif;font-size:12px;color:#9E978B;margin:0;">This code expires in ${input.expiresInMinutes} minutes. If you did not request it, you can safely ignore this email.</p>`,
+    `</div>`
+  ].join("");
+
+  const response = await fetch("https://api.resend.com/emails", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Authorization: `Bearer ${env.RESEND_API_KEY}`
+    },
+    body: JSON.stringify({
+      from: env.RESEND_FROM_EMAIL,
+      to: [input.email],
+      subject,
+      html,
+      text
+    })
+  });
+
+  let responseBody: unknown = null;
+  try {
+    responseBody = await response.json();
+  } catch {
+    // Keep original status in thrown error below.
+  }
+
+  const payload = responseBody as { id?: string; message?: string } | null;
+  if (!response.ok) {
+    throw new MessageServiceError(payload?.message || "Failed to send email via Resend", response.status);
+  }
+
+  return payload;
+}
+
+function escapeHtml(value: string) {
+  return value
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
 export async function sendEmailVerificationCode(input: SendEmailInput) {
+  if (!env.SKYWORK_API_TOKEN && env.RESEND_API_KEY) {
+    return sendVerificationCodeViaResend(input);
+  }
+
   return sendTemplateEmail({
     templateId: "email_verification_code",
     locale: input.locale,

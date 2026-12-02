@@ -30,6 +30,8 @@ services:
       BETTER_AUTH_SECRET: ${BETTER_AUTH_SECRET:-local-dev-better-auth-secret-change-before-production}
       BETTER_AUTH_URL: http://localhost:9901/api/auth
       ALLOWED_ORIGINS: http://localhost:3100,http://localhost:8080
+      RESEND_API_KEY: ${RESEND_API_KEY:-}
+      RESEND_FROM_EMAIL: ${RESEND_FROM_EMAIL:-Citrine Marbles <onboarding@resend.dev>}
 
   web:
     build:

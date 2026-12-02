@@ -39,6 +39,8 @@ export const env = {
   SKYWORK_GATEWAY_BASE_URL: readEnv(process.env.SKYWORK_GATEWAY_BASE_URL) ?? "https://api-inn.skywork.ai/gateway",
   SKYWORK_API_TOKEN: readEnv(process.env.SKYWORK_API_TOKEN) ?? "",
   SKYWORK_AI_BASE_URL: readEnv(process.env.SKYWORK_AI_BASE_URL) ?? "https://api.skywork.ai/skycowork-llm/",
+  RESEND_API_KEY: readEnv(process.env.RESEND_API_KEY) ?? "",
+  RESEND_FROM_EMAIL: readEnv(process.env.RESEND_FROM_EMAIL) ?? "Citrine Marbles <onboarding@resend.dev>",
   GOOGLE_CLIENT_ID:
     readEnv(process.env.GOOGLE_CLIENT_ID, process.env.VITE_GOOGLE_CLIENT_ID, viteEnv.VITE_GOOGLE_CLIENT_ID) ?? "",
   GOOGLE_CLIENT_SECRET: readEnv(process.env.GOOGLE_CLIENT_SECRET) ?? ""
