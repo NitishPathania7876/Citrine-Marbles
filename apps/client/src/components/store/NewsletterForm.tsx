@@ -28,8 +28,8 @@ export function NewsletterForm() {
   };
 
   return (
-    <form onSubmit={onSubmit} className="newsletter-form">
-      <div className="flex border-b border-current/25">
+    <form onSubmit={onSubmit} className="newsletter-form w-full">
+      <div className="flex flex-col gap-2 sm:flex-row sm:items-stretch">
         <label className="sr-only" htmlFor="newsletter-email">Email address</label>
         <input
           id="newsletter-email"
@@ -37,21 +37,27 @@ export function NewsletterForm() {
           required
           value={email}
           onChange={(event) => setEmail(event.target.value)}
-          placeholder="Email address"
-          className="min-w-0 flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-current/45"
+          placeholder="Enter your email address"
+          className="min-h-[44px] w-full min-w-0 flex-1 border border-[#D9D0C3] bg-white px-3.5 py-2.5 text-sm text-[#222222] outline-none placeholder:text-[#6E6A64] focus:border-[#B89B72]"
         />
-        <button type="submit" disabled={submitting} className="px-2" aria-label="Subscribe">
-          <ArrowRight className="h-5 w-5" />
+        <button
+          type="submit"
+          disabled={submitting}
+          className="inline-flex min-h-[44px] w-full sm:w-auto items-center justify-center gap-2 bg-[#B89B72] px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#A6885E] disabled:opacity-60"
+          aria-label="Subscribe"
+        >
+          <span>{submitting ? "Joining..." : "Join"}</span>
+          <ArrowRight className="h-4 w-4" />
         </button>
       </div>
-      <label className="mt-3 flex items-start gap-2 text-xs leading-5 opacity-65">
+      <label className="mt-3 flex min-h-[44px] items-start gap-2.5 py-1 text-xs leading-5 text-[#6E6A64] cursor-pointer">
         <input
           type="checkbox"
           checked={consent}
           onChange={(event) => setConsent(event.target.checked)}
-          className="mt-1"
+          className="mt-0.5 h-4 w-4 shrink-0 accent-[#B89B72]"
         />
-        I agree to receive occasional product and studio news. I can unsubscribe later.
+        <span>I agree to receive new launches and private preview updates. I can unsubscribe anytime.</span>
       </label>
     </form>
   );

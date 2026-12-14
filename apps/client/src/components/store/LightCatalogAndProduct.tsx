@@ -180,50 +180,50 @@ export function LightCollectionView({
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#222222]">
+    <div className="bg-[#FFFFFF] text-[#222222] w-full max-w-full">
       {/* Bright Ivory Editorial Header */}
-      <section className="border-b border-[#EFEAE1] bg-[#F8F5F0] py-12 md:py-16">
+      <section className="border-b border-[#EFEAE1] bg-[#F8F5F0] py-10 sm:py-12 md:py-16">
         <div className="site-container text-center max-w-3xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B89B72]">
             Citrine Marbles Boutique
           </p>
-          <h1 className="mt-2 font-display text-4xl text-[#222222] sm:text-5xl md:text-6xl">
+          <h1 className="mt-2 font-display text-[clamp(1.85rem,4.4vw,3.75rem)] leading-tight text-[#222222]">
             {pageTitle}
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#6E6A64] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 sm:leading-7 text-[#6E6A64] sm:text-base">
             {pageSubtitle}
           </p>
         </div>
       </section>
 
-      {/* Main Collection Layout: Sidebar Filters + Top Sort Bar + 3/4 Column Grid */}
-      <section className="site-container py-10 md:py-14">
-        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-[#EFEAE1] pb-5">
-          <div className="flex flex-wrap items-center gap-3">
+      {/* Main Collection Layout */}
+      <section className="site-container py-8 sm:py-10 md:py-14">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 border-b border-[#EFEAE1] pb-4 sm:pb-5">
+          <div className="flex flex-wrap items-center justify-between sm:justify-start gap-3">
             <button
               type="button"
               onClick={() => setFiltersOpenMobile((cur) => !cur)}
-              className="inline-flex items-center gap-2 border border-[#E2DAD0] bg-[#F8F5F0] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#222222] lg:hidden"
+              className="inline-flex min-h-[44px] items-center gap-2 border border-[#E2DAD0] bg-[#F8F5F0] px-4 py-2 text-xs font-semibold uppercase tracking-[0.14em] text-[#222222] lg:hidden"
             >
-              <SlidersHorizontal className="h-3.5 w-3.5 text-[#B89B72]" />
+              <SlidersHorizontal className="h-4 w-4 text-[#B89B72]" />
               {filtersOpenMobile ? "Hide Filters" : "Show Filters"}
             </button>
 
             <span className="text-xs font-medium text-[#6E6A64]">
-              Showing <strong className="text-[#222222]">{filteredProducts.length}</strong> handcrafted creations
+              Showing <strong className="text-[#222222]">{filteredProducts.length}</strong> pieces
             </span>
           </div>
 
-          <div className="flex flex-wrap items-center gap-3">
-            <div className="flex items-center gap-2 border border-[#E2DAD0] bg-white px-3 py-1.5">
-              <Search className="h-3.5 w-3.5 text-[#6E6A64]" />
+          <div className="grid grid-cols-1 sm:flex sm:flex-wrap items-center gap-2.5 sm:gap-3">
+            <div className="flex min-h-[44px] items-center gap-2 border border-[#E2DAD0] bg-white px-3">
+              <Search className="h-4 w-4 shrink-0 text-[#6E6A64]" />
               <input
                 type="search"
                 value={searchQuery}
                 onChange={(event) => setSearchQuery(event.target.value)}
                 placeholder="Filter by keyword..."
                 aria-label="Filter collection products"
-                className="w-40 bg-transparent text-xs text-[#222222] outline-none placeholder:text-[#6E6A64]"
+                className="min-h-[40px] w-full sm:w-44 bg-transparent text-xs text-[#222222] outline-none placeholder:text-[#6E6A64]"
               />
             </div>
 
@@ -231,7 +231,7 @@ export function LightCollectionView({
               aria-label="Sort products"
               value={sortBy}
               onChange={(event) => setSortBy(event.target.value as SortMode)}
-              className="border border-[#E2DAD0] bg-white px-3 py-2 text-xs font-medium text-[#222222] outline-none focus:border-[#B89B72]"
+              className="min-h-[44px] border border-[#E2DAD0] bg-white px-3 py-2 text-xs font-medium text-[#222222] outline-none focus:border-[#B89B72]"
             >
               <option value="featured">Sort: Featured</option>
               <option value="price-asc">Price: Low to High</option>
@@ -241,38 +241,38 @@ export function LightCollectionView({
           </div>
         </div>
 
-        <div className="mt-8 grid gap-10 lg:grid-cols-[260px_1fr] lg:items-start">
+        <div className="mt-6 sm:mt-8 grid gap-8 lg:grid-cols-[260px_1fr] lg:items-start">
           {/* Sidebar Filter Panel */}
           <aside
             className={`${
               filtersOpenMobile ? "block" : "hidden"
-            } lg:block space-y-6 border border-[#EFEAE1] bg-[#FAF8F4] p-5`}
+            } lg:block space-y-6 border border-[#EFEAE1] bg-[#FAF8F4] p-4 sm:p-5`}
             aria-label="Collection filters"
           >
-            <div className="flex items-center justify-between border-b border-[#E8E1D7] pb-3">
+            <div className="flex items-center justify-between border-b border-[#E8E1D7] pb-2">
               <span className="text-xs font-semibold uppercase tracking-[0.18em] text-[#222222]">
                 Refine Collection
               </span>
               <button
                 type="button"
                 onClick={resetAllFilters}
-                className="inline-flex items-center gap-1 text-[11px] font-medium text-[#B89B72] hover:text-[#222222]"
+                className="inline-flex min-h-[44px] items-center gap-1 px-2 text-[11px] font-medium text-[#B89B72] hover:text-[#222222]"
               >
-                <RotateCcw className="h-3 w-3" />
+                <RotateCcw className="h-3.5 w-3.5" />
                 Reset
               </button>
             </div>
 
             {/* Category Filter */}
             <div>
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2">
                 Category
               </p>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 <button
                   type="button"
                   onClick={() => setSelectedCategory("all")}
-                  className={`block w-full text-left px-2.5 py-1.5 text-xs transition-colors ${
+                  className={`flex min-h-[44px] w-full items-center text-left px-3 py-2 text-xs transition-colors ${
                     selectedCategory === "all"
                       ? "bg-[#B89B72] font-semibold text-white"
                       : "text-[#222222] hover:bg-[#EFECE6]"
@@ -285,7 +285,7 @@ export function LightCollectionView({
                     key={col.slug}
                     type="button"
                     onClick={() => setSelectedCategory(col.slug)}
-                    className={`block w-full text-left px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`flex min-h-[44px] w-full items-center text-left px-3 py-2 text-xs transition-colors ${
                       selectedCategory === col.slug
                         ? "bg-[#B89B72] font-semibold text-white"
                         : "text-[#222222] hover:bg-[#EFECE6]"
@@ -302,11 +302,11 @@ export function LightCollectionView({
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2.5">
                 Stone Color
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedColor("all")}
-                  className={`border px-2.5 py-1 text-[11px] ${
+                  className={`min-h-[44px] border px-3 py-2 text-xs ${
                     selectedColor === "all"
                       ? "border-[#222222] bg-[#222222] text-white"
                       : "border-[#E2DAD0] bg-white text-[#222222]"
@@ -319,7 +319,7 @@ export function LightCollectionView({
                     key={color}
                     type="button"
                     onClick={() => setSelectedColor(color)}
-                    className={`border px-2.5 py-1 text-[11px] transition-colors ${
+                    className={`min-h-[44px] border px-3 py-2 text-xs transition-colors ${
                       selectedColor === color
                         ? "border-[#B89B72] bg-[#B89B72] text-white"
                         : "border-[#E2DAD0] bg-white text-[#222222] hover:border-[#B89B72]"
@@ -336,11 +336,11 @@ export function LightCollectionView({
               <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2.5">
                 Surface Finish
               </p>
-              <div className="flex flex-wrap gap-1.5">
+              <div className="flex flex-wrap gap-2">
                 <button
                   type="button"
                   onClick={() => setSelectedFinish("all")}
-                  className={`border px-2.5 py-1 text-[11px] ${
+                  className={`min-h-[44px] border px-3 py-2 text-xs ${
                     selectedFinish === "all"
                       ? "border-[#222222] bg-[#222222] text-white"
                       : "border-[#E2DAD0] bg-white text-[#222222]"
@@ -353,7 +353,7 @@ export function LightCollectionView({
                     key={finish}
                     type="button"
                     onClick={() => setSelectedFinish(finish)}
-                    className={`border px-2.5 py-1 text-[11px] transition-colors ${
+                    className={`min-h-[44px] border px-3 py-2 text-xs transition-colors ${
                       selectedFinish === finish
                         ? "border-[#B89B72] bg-[#B89B72] text-white"
                         : "border-[#E2DAD0] bg-white text-[#222222] hover:border-[#B89B72]"
@@ -367,16 +367,16 @@ export function LightCollectionView({
 
             {/* Price Range Filter */}
             <div className="border-t border-[#E8E1D7] pt-5">
-              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2.5">
+              <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-[#6E6A64] mb-2">
                 Price Range (INR)
               </p>
-              <div className="space-y-1.5">
+              <div className="space-y-1">
                 {PRICE_RANGES.map((range) => (
                   <button
                     key={range.id}
                     type="button"
                     onClick={() => setPriceRange(range.id)}
-                    className={`block w-full text-left px-2.5 py-1.5 text-xs transition-colors ${
+                    className={`flex min-h-[44px] w-full items-center text-left px-3 py-2 text-xs transition-colors ${
                       priceRange === range.id
                         ? "bg-[#B89B72] font-semibold text-white"
                         : "text-[#222222] hover:bg-[#EFECE6]"
@@ -389,17 +389,17 @@ export function LightCollectionView({
             </div>
           </aside>
 
-          {/* Filtered Product Grid */}
-          <div>
+          {/* Filtered Product Grid: 2 cols mobile, 3 cols tablet/desktop */}
+          <div className="min-w-0">
             {filteredProducts.length > 0 ? (
-              <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 xl:grid-cols-3">
+              <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:gap-6">
                 {filteredProducts.map((product) => (
                   <LightBoutiqueProductCard key={product.id} product={product} />
                 ))}
               </div>
             ) : (
-              <div className="border border-[#EFEAE1] bg-[#F8F5F0] p-12 text-center">
-                <h2 className="font-display text-3xl text-[#222222]">
+              <div className="border border-[#EFEAE1] bg-[#F8F5F0] p-8 sm:p-12 text-center">
+                <h2 className="font-display text-2xl sm:text-3xl text-[#222222]">
                   No pieces match your current filters
                 </h2>
                 <p className="mx-auto mt-2 max-w-md text-sm text-[#6E6A64]">
@@ -408,7 +408,7 @@ export function LightCollectionView({
                 <button
                   type="button"
                   onClick={resetAllFilters}
-                  className="mt-6 bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
+                  className="mt-6 inline-flex min-h-[44px] items-center justify-center bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
                 >
                   Clear All Filters
                 </button>
@@ -501,7 +501,7 @@ export function LightProductDetailView({
         </p>
         <Link
           to="/shop"
-          className="mt-7 inline-flex items-center gap-2 bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white"
+          className="mt-7 inline-flex min-h-[44px] items-center gap-2 bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white"
         >
           Browse Shop All
         </Link>
@@ -538,24 +538,24 @@ export function LightProductDetailView({
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#222222]">
+    <div className="bg-[#FFFFFF] text-[#222222] w-full max-w-full">
       {/* Breadcrumb Bar */}
-      <div className="border-b border-[#EFEAE1] bg-[#FAF8F4] py-3">
+      <div className="border-b border-[#EFEAE1] bg-[#FAF8F4] py-2.5">
         <div className="site-container flex flex-wrap items-center gap-2 text-xs text-[#6E6A64]">
-          <Link to="/" className="hover:text-[#222222]">Home</Link>
+          <Link to="/" className="inline-flex min-h-[36px] items-center hover:text-[#222222]">Home</Link>
           <span>/</span>
-          <Link to="/shop" className="hover:text-[#222222]">Shop All</Link>
+          <Link to="/shop" className="inline-flex min-h-[36px] items-center hover:text-[#222222]">Shop All</Link>
           <span>/</span>
-          <span className="text-[#222222] font-medium">{resolvedProduct.name}</span>
+          <span className="text-[#222222] font-medium truncate max-w-[220px] sm:max-w-none">{resolvedProduct.name}</span>
         </div>
       </div>
 
-      {/* Main Two-Column Product Layout */}
-      <section className="site-container py-10 md:py-16">
-        <div className="grid gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:items-start">
-          {/* LEFT: Zoomable Multi-Angle Gallery */}
-          <div className="space-y-4">
-            <div className="relative aspect-[4/5] overflow-hidden border border-[#EFEAE1] bg-[#F8F5F0]">
+      {/* Main Single-Column Mobile -> Two-Column Desktop Product Layout */}
+      <section className="site-container py-8 sm:py-10 md:py-16">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[1.05fr_0.95fr] lg:items-start lg:gap-12">
+          {/* LEFT / TOP: 100% Width Zoomable Multi-Angle Gallery */}
+          <div className="space-y-3 sm:space-y-4 w-full min-w-0">
+            <div className="relative aspect-[4/5] w-full overflow-hidden border border-[#EFEAE1] bg-[#F8F5F0]">
               <img
                 src={activeImage.src}
                 alt={activeImage.alt}
@@ -568,14 +568,14 @@ export function LightProductDetailView({
                 type="button"
                 onClick={() => setZoomed((z) => !z)}
                 aria-label={zoomed ? "Reset zoom" : "Zoom product image"}
-                className="absolute right-4 top-4 inline-flex items-center gap-1.5 border border-[#E8E1D7] bg-white/90 px-3 py-1.5 text-[11px] font-medium text-[#222222] backdrop-blur-sm hover:border-[#B89B72]"
+                className="absolute right-3 top-3 sm:right-4 sm:top-4 inline-flex min-h-[44px] items-center gap-1.5 border border-[#E8E1D7] bg-white/90 px-3 py-2 text-[11px] font-medium text-[#222222] backdrop-blur-sm hover:border-[#B89B72]"
               >
                 <ZoomIn className="h-3.5 w-3.5 text-[#B89B72]" />
-                {zoomed ? "Reset Zoom" : "Click to Zoom"}
+                {zoomed ? "Reset" : "Zoom"}
               </button>
 
               {resolvedProduct.gallery.length > 1 && (
-                <div className="absolute bottom-4 right-4 flex items-center gap-2">
+                <div className="absolute bottom-3 right-3 sm:bottom-4 sm:right-4 flex items-center gap-2">
                   <button
                     type="button"
                     onClick={() =>
@@ -584,7 +584,7 @@ export function LightProductDetailView({
                       )
                     }
                     aria-label="Previous angle"
-                    className="grid h-9 w-9 place-items-center bg-white/90 border border-[#E8E1D7] text-[#222222] hover:border-[#B89B72]"
+                    className="grid h-11 w-11 place-items-center bg-white/90 border border-[#E8E1D7] text-[#222222] hover:border-[#B89B72]"
                   >
                     <ChevronLeft className="h-4 w-4" />
                   </button>
@@ -594,7 +594,7 @@ export function LightProductDetailView({
                       setActiveImageIdx((i) => (i + 1) % resolvedProduct.gallery.length)
                     }
                     aria-label="Next angle"
-                    className="grid h-9 w-9 place-items-center bg-white/90 border border-[#E8E1D7] text-[#222222] hover:border-[#B89B72]"
+                    className="grid h-11 w-11 place-items-center bg-white/90 border border-[#E8E1D7] text-[#222222] hover:border-[#B89B72]"
                   >
                     <ChevronRight className="h-4 w-4" />
                   </button>
@@ -603,7 +603,7 @@ export function LightProductDetailView({
             </div>
 
             {resolvedProduct.gallery.length > 1 && (
-              <div className="grid grid-cols-4 gap-3">
+              <div className="grid grid-cols-4 gap-2.5 sm:gap-3">
                 {resolvedProduct.gallery.map((img, idx) => (
                   <button
                     key={`${img.label}-${idx}`}
@@ -612,7 +612,7 @@ export function LightProductDetailView({
                       setActiveImageIdx(idx);
                       setZoomed(false);
                     }}
-                    className={`aspect-square overflow-hidden border bg-[#F8F5F0] transition-all ${
+                    className={`aspect-square min-h-[48px] overflow-hidden border bg-[#F8F5F0] transition-all ${
                       activeImageIdx === idx
                         ? "border-[#B89B72] ring-1 ring-[#B89B72]"
                         : "border-[#EFEAE1] opacity-75 hover:opacity-100"
@@ -625,12 +625,12 @@ export function LightProductDetailView({
             )}
           </div>
 
-          {/* RIGHT: Details, INR Pricing, Size/Finish Pills, Add to Cart & WhatsApp, Accordions */}
-          <div>
+          {/* RIGHT / BOTTOM: Details, INR Pricing, Variant Pills, Full-Width CTAs */}
+          <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B89B72]">
               {resolvedProduct.categoryLabel} · {resolvedProduct.stoneColor}
             </p>
-            <h1 className="mt-2 font-display text-4xl leading-tight text-[#222222] sm:text-5xl">
+            <h1 className="mt-2 font-display text-[clamp(1.85rem,4.2vw,3.15rem)] leading-tight text-[#222222]">
               {resolvedProduct.name}
             </h1>
             <p className="mt-3 text-sm leading-7 text-[#6E6A64] sm:text-base">
@@ -638,7 +638,7 @@ export function LightProductDetailView({
             </p>
 
             {/* INR Regular vs Sale Price */}
-            <div className="mt-6 flex flex-wrap items-baseline gap-3 border-y border-[#EFEAE1] py-4">
+            <div className="mt-5 sm:mt-6 flex flex-wrap items-baseline gap-2.5 sm:gap-3 border-y border-[#EFEAE1] py-4">
               <span className="text-2xl font-semibold text-[#222222]">
                 {formatInr(activeVariant.priceInr)}
               </span>
@@ -652,7 +652,9 @@ export function LightProductDetailView({
                   </span>
                 </>
               )}
-              <span className="ml-auto text-xs text-[#6E6A64]">Inclusive of safe wooden crate packing</span>
+              <span className="w-full sm:w-auto sm:ml-auto text-xs text-[#6E6A64]">
+                Inclusive of safe wooden crate packing
+              </span>
             </div>
 
             {/* Size / Finish Variant Pills */}
@@ -660,7 +662,7 @@ export function LightProductDetailView({
               <p className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#222222]">
                 Select Size &amp; Finish
               </p>
-              <div className="mt-3 flex flex-wrap gap-2.5">
+              <div className="mt-3 flex flex-wrap gap-2">
                 {resolvedProduct.variants.map((variant) => {
                   const isSelected = variant.id === activeVariant.id;
                   return (
@@ -668,7 +670,7 @@ export function LightProductDetailView({
                       key={variant.id}
                       type="button"
                       onClick={() => setSelectedVariantId(variant.id)}
-                      className={`border px-4 py-2.5 text-xs font-medium transition-colors ${
+                      className={`min-h-[44px] border px-4 py-2 text-xs font-medium transition-colors ${
                         isSelected
                           ? "border-[#B89B72] bg-[#B89B72] text-white"
                           : "border-[#E2DAD0] bg-[#FAF8F4] text-[#222222] hover:border-[#B89B72]"
@@ -681,33 +683,33 @@ export function LightProductDetailView({
               </div>
             </div>
 
-            {/* Quantity + Primary CTAs */}
+            {/* Full-width Mobile-Friendly Quantity & Primary CTAs */}
             <div className="mt-7 space-y-3">
-              <div className="flex flex-wrap items-center gap-3">
-                <div className="inline-flex h-12 items-center border border-[#E2DAD0] bg-white">
+              <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+                <div className="inline-flex h-12 items-center justify-between border border-[#E2DAD0] bg-white sm:justify-start">
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.max(1, q - 1))}
                     aria-label="Decrease quantity"
-                    className="grid h-full w-11 place-items-center text-[#222222] hover:bg-[#F8F5F0]"
+                    className="grid h-12 w-12 place-items-center text-[#222222] hover:bg-[#F8F5F0]"
                   >
-                    <Minus className="h-3.5 w-3.5" />
+                    <Minus className="h-4 w-4" />
                   </button>
-                  <span className="w-10 text-center text-sm font-medium">{quantity}</span>
+                  <span className="w-12 text-center text-sm font-medium">{quantity}</span>
                   <button
                     type="button"
                     onClick={() => setQuantity((q) => Math.min(50, q + 1))}
                     aria-label="Increase quantity"
-                    className="grid h-full w-11 place-items-center text-[#222222] hover:bg-[#F8F5F0]"
+                    className="grid h-12 w-12 place-items-center text-[#222222] hover:bg-[#F8F5F0]"
                   >
-                    <Plus className="h-3.5 w-3.5" />
+                    <Plus className="h-4 w-4" />
                   </button>
                 </div>
 
                 <button
                   type="button"
                   onClick={handleAddToCart}
-                  className="inline-flex h-12 flex-1 items-center justify-center gap-2 bg-[#B89B72] px-6 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E]"
+                  className="inline-flex min-h-[48px] w-full flex-1 items-center justify-center gap-2 bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E]"
                 >
                   <ShoppingBag className="h-4 w-4" />
                   Add to Cart
@@ -718,23 +720,21 @@ export function LightProductDetailView({
                 href={whatsappHref}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex h-12 w-full items-center justify-center gap-2 border border-[#222222] bg-white px-6 text-xs font-semibold uppercase tracking-[0.18em] text-[#222222] transition-colors hover:bg-[#F8F5F0]"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 border border-[#222222] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.18em] text-[#222222] transition-colors hover:bg-[#F8F5F0]"
               >
                 <MessageCircle className="h-4 w-4 text-[#B89B72]" />
                 Order via WhatsApp
               </a>
             </div>
 
-            {/* Trust note */}
             <div className="mt-5 flex items-center gap-2.5 bg-[#F8F5F0] px-4 py-3 text-xs text-[#6E6A64]">
               <ShieldCheck className="h-4 w-4 shrink-0 text-[#B89B72]" />
               <span>{resolvedProduct.leadTime} · {resolvedProduct.origin}</span>
             </div>
 
-            {/* Collapsible Accordions */}
             <Accordion type="multiple" defaultValue={["dimensions"]} className="mt-7 border-t border-[#EFEAE1]">
               <AccordionItem value="dimensions">
-                <AccordionTrigger className="font-display text-xl text-[#222222] hover:no-underline">
+                <AccordionTrigger className="min-h-[48px] font-display text-xl text-[#222222] hover:no-underline">
                   Dimensions &amp; Weight
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-6 text-[#6E6A64] space-y-1.5">
@@ -745,7 +745,7 @@ export function LightProductDetailView({
               </AccordionItem>
 
               <AccordionItem value="care">
-                <AccordionTrigger className="font-display text-xl text-[#222222] hover:no-underline">
+                <AccordionTrigger className="min-h-[48px] font-display text-xl text-[#222222] hover:no-underline">
                   Stone Care Instructions
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-6 text-[#6E6A64]">
@@ -758,7 +758,7 @@ export function LightProductDetailView({
               </AccordionItem>
 
               <AccordionItem value="guarantee">
-                <AccordionTrigger className="font-display text-xl text-[#222222] hover:no-underline">
+                <AccordionTrigger className="min-h-[48px] font-display text-xl text-[#222222] hover:no-underline">
                   100% Breakage-Free Packaging Guarantee
                 </AccordionTrigger>
                 <AccordionContent className="text-sm leading-6 text-[#6E6A64]">
@@ -770,26 +770,26 @@ export function LightProductDetailView({
         </div>
       </section>
 
-      {/* Bottom: You May Also Like */}
-      <section className="border-t border-[#EFEAE1] bg-[#F8F5F0] py-14 md:py-20">
+      {/* Bottom: You May Also Like (2 cols mobile, 3 tablet, 4 desktop) */}
+      <section className="border-t border-[#EFEAE1] bg-[#F8F5F0] py-12 sm:py-16 md:py-20">
         <div className="site-container">
-          <div className="flex items-end justify-between gap-4 border-b border-[#E8E1D7] pb-5">
+          <div className="flex items-end justify-between gap-4 border-b border-[#E8E1D7] pb-4 sm:pb-5">
             <div>
               <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B89B72]">
                 Curated Pairings
               </p>
-              <h2 className="mt-1 font-display text-3xl text-[#222222] sm:text-4xl">
+              <h2 className="mt-1 font-display text-[clamp(1.6rem,3vw,2.5rem)] text-[#222222]">
                 You May Also Like
               </h2>
             </div>
             <Link
               to="/shop"
-              className="text-xs font-semibold uppercase tracking-[0.16em] text-[#222222] hover:text-[#B89B72]"
+              className="inline-flex min-h-[44px] items-center text-xs font-semibold uppercase tracking-[0.16em] text-[#222222] hover:text-[#B89B72]"
             >
               View All →
             </Link>
           </div>
-          <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
             {youMayAlsoLike.map((item) => (
               <LightBoutiqueProductCard key={item.id} product={item} />
             ))}

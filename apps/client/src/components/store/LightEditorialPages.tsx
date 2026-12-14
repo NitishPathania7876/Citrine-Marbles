@@ -96,32 +96,32 @@ export function LightGiftsShopView() {
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#222222]">
+    <div className="bg-[#FFFFFF] text-[#222222] w-full max-w-full">
       {/* Bright Editorial Gifting Banner */}
-      <section className="bg-[#F8F5F0] border-b border-[#EFEAE1] py-14 md:py-20">
-        <div className="site-container grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr]">
+      <section className="bg-[#F8F5F0] border-b border-[#EFEAE1] py-12 sm:py-16 md:py-20">
+        <div className="site-container grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[1.05fr_0.95fr]">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#B89B72]">
               The Gifts Shop
             </p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.08] text-[#222222] sm:text-5xl md:text-6xl">
+            <h1 className="mt-2.5 font-display text-[clamp(1.85rem,4.5vw,3.75rem)] leading-[1.08] text-[#222222]">
               Thoughtful Luxury — Handcrafted Marble Gifts for Weddings &amp; Celebrations
             </h1>
-            <p className="mt-5 max-w-xl text-sm leading-7 text-[#6E6A64] sm:text-base">
+            <p className="mt-4 max-w-xl text-sm leading-7 text-[#6E6A64] sm:text-base">
               Move beyond perishable hampers. Present hand-carved Makrana marble keepsakes with
               foil-stamped couple monograms, champagne velvet gift trunks, and insured Pan-India delivery.
             </p>
-            <div className="mt-7 flex flex-wrap gap-3">
+            <div className="mt-7 flex flex-col sm:flex-row flex-wrap gap-3">
               <a
                 href="#bulk-quote"
-                className="inline-flex items-center gap-2 bg-[#B89B72] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 bg-[#B89B72] px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
               >
                 Request Bulk Quote
                 <ArrowRight className="h-3.5 w-3.5" />
               </a>
               <a
                 href="#gift-catalogue"
-                className="inline-flex items-center gap-2 border border-[#D9D0C3] bg-white px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.16em] text-[#222222] hover:border-[#B89B72]"
+                className="inline-flex min-h-[46px] items-center justify-center gap-2 border border-[#D9D0C3] bg-white px-6 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-[#222222] hover:border-[#B89B72]"
               >
                 Shop by Budget
               </a>
@@ -139,9 +139,9 @@ export function LightGiftsShopView() {
       </section>
 
       {/* Monogram Engraving & Velvet Gift Packaging Highlight Cards */}
-      <section className="site-container py-12 md:py-16">
-        <div className="grid gap-6 md:grid-cols-3">
-          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-7">
+      <section className="site-container py-10 sm:py-12 md:py-16">
+        <div className="grid grid-cols-1 gap-5 sm:gap-6 md:grid-cols-3">
+          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6 sm:p-7">
             <Sparkles className="h-6 w-6 text-[#B89B72]" />
             <h2 className="mt-4 font-display text-2xl text-[#222222]">
               Custom Monogram Engraving
@@ -150,7 +150,7 @@ export function LightGiftsShopView() {
               Add couple initials, wedding crests, or corporate logos in brushed brass inlay or laser-etched champagne gold (from MOQ 10 boxes).
             </p>
           </article>
-          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-7">
+          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6 sm:p-7">
             <Gift className="h-6 w-6 text-[#B89B72]" />
             <h2 className="mt-4 font-display text-2xl text-[#222222]">
               Velvet &amp; Rigid Gift Packaging
@@ -159,7 +159,7 @@ export function LightGiftsShopView() {
               Each hamper arrives inside linen-textured rigid ivory trunks lined with champagne velvet and personalized wax-sealed note cards.
             </p>
           </article>
-          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-7">
+          <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6 sm:p-7">
             <PackageCheck className="h-6 w-6 text-[#B89B72]" />
             <h2 className="mt-4 font-display text-2xl text-[#222222]">
               Destination Wedding Logistics
@@ -171,19 +171,23 @@ export function LightGiftsShopView() {
         </div>
       </section>
 
-      {/* Budget Filter Pills & Curated Gift Grid */}
-      <section id="gift-catalogue" className="site-container pb-16 md:pb-20 scroll-mt-24">
-        <div className="flex flex-col justify-between gap-5 border-b border-[#EFEAE1] pb-6 md:flex-row md:items-end">
+      {/* Budget Filter Pills (Smooth Mobile Touch Scroll + Clean Wrap) & Gift Grid */}
+      <section id="gift-catalogue" className="site-container pb-12 sm:pb-16 md:pb-20 scroll-mt-24">
+        <div className="flex flex-col justify-between gap-4 border-b border-[#EFEAE1] pb-5 md:flex-row md:items-end">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B89B72]">
               Curated Gift Tiers
             </p>
-            <h2 className="mt-1.5 font-display text-3xl text-[#222222] sm:text-4xl">
+            <h2 className="mt-1.5 font-display text-[clamp(1.6rem,3.2vw,2.5rem)] text-[#222222]">
               Shop Gifts by Budget
             </h2>
           </div>
 
-          <div className="flex flex-wrap gap-2" role="tablist" aria-label="Filter gifts by budget">
+          <div
+            className="-mx-4 px-4 overflow-x-auto no-scrollbar sm:mx-0 sm:px-0 sm:overflow-visible flex flex-nowrap sm:flex-wrap gap-2 pb-1"
+            role="tablist"
+            aria-label="Filter gifts by budget"
+          >
             {BUDGET_PILLS.map((pill) => {
               const active = budget === pill.id;
               return (
@@ -193,7 +197,7 @@ export function LightGiftsShopView() {
                   role="tab"
                   aria-selected={active}
                   onClick={() => selectBudget(pill.id)}
-                  className={`border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
+                  className={`shrink-0 min-h-[44px] whitespace-nowrap border px-4 py-2 text-xs font-semibold uppercase tracking-[0.12em] transition-colors ${
                     active
                       ? "border-[#B89B72] bg-[#B89B72] text-white"
                       : "border-[#E2DAD0] bg-white text-[#222222] hover:border-[#B89B72]"
@@ -206,7 +210,7 @@ export function LightGiftsShopView() {
           </div>
         </div>
 
-        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-6 sm:mt-8 grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
           {giftProducts.map((product) => (
             <LightBoutiqueProductCard key={product.id} product={product} />
           ))}
@@ -214,29 +218,29 @@ export function LightGiftsShopView() {
       </section>
 
       {/* Request Bulk Wedding / Corporate Quote Form */}
-      <section id="bulk-quote" className="border-t border-[#EFEAE1] bg-[#F8F5F0] py-16 md:py-20 scroll-mt-24">
-        <div className="site-container grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
+      <section id="bulk-quote" className="border-t border-[#EFEAE1] bg-[#F8F5F0] py-12 sm:py-16 md:py-20 scroll-mt-24">
+        <div className="site-container grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-center">
           <div>
             <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B89B72]">
               Wedding &amp; Corporate Desk
             </p>
-            <h2 className="mt-2 font-display text-3xl text-[#222222] sm:text-4xl">
+            <h2 className="mt-2 font-display text-[clamp(1.7rem,3.4vw,2.65rem)] text-[#222222]">
               Request a Bulk Wedding or Corporate Quote
             </h2>
             <p className="mt-4 text-sm leading-7 text-[#6E6A64]">
               Tell us your event dates, approximate box count, and preferred budget tier. We prepare volume pricing and sample box previews within 24 hours.
             </p>
             <ul className="mt-6 space-y-2.5 text-sm text-[#222222]">
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B89B72]" />
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B89B72]" />
                 Tiered volume pricing from 20 to 1,000+ gift boxes
               </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B89B72]" />
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B89B72]" />
                 Custom gold foil monogram sleeves &amp; wax-sealed cards
               </li>
-              <li className="flex items-center gap-2">
-                <CheckCircle2 className="h-4 w-4 text-[#B89B72]" />
+              <li className="flex items-center gap-2.5">
+                <CheckCircle2 className="h-4 w-4 shrink-0 text-[#B89B72]" />
                 Direct venue delivery &amp; damage-free replacement cover
               </li>
             </ul>
@@ -244,7 +248,7 @@ export function LightGiftsShopView() {
 
           <form
             onSubmit={handleBulkSubmit}
-            className="border border-[#E8E1D7] bg-white p-6 sm:p-8 space-y-4"
+            className="border border-[#E8E1D7] bg-white p-5 sm:p-8 space-y-4"
           >
             <div className="grid gap-4 sm:grid-cols-2">
               <div>
@@ -257,7 +261,7 @@ export function LightGiftsShopView() {
                   value={quoteName}
                   onChange={(e) => setQuoteName(e.target.value)}
                   placeholder="Riya Kapoor"
-                  className="mt-1.5 w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                  className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                 />
               </div>
               <div>
@@ -271,7 +275,7 @@ export function LightGiftsShopView() {
                   value={quoteEmail}
                   onChange={(e) => setQuoteEmail(e.target.value)}
                   placeholder="you@domain.com"
-                  className="mt-1.5 w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                  className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                 />
               </div>
               <div>
@@ -283,7 +287,7 @@ export function LightGiftsShopView() {
                   value={quotePhone}
                   onChange={(e) => setQuotePhone(e.target.value)}
                   placeholder="+91 98..."
-                  className="mt-1.5 w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                  className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                 />
               </div>
               <div>
@@ -295,7 +299,7 @@ export function LightGiftsShopView() {
                   value={quoteQuantity}
                   onChange={(e) => setQuoteQuantity(e.target.value)}
                   placeholder="e.g. 75 boxes · December"
-                  className="mt-1.5 w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                  className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                 />
               </div>
             </div>
@@ -308,7 +312,7 @@ export function LightGiftsShopView() {
                 id="gift-occasion"
                 value={quoteOccasion}
                 onChange={(e) => setQuoteOccasion(e.target.value)}
-                className="mt-1.5 w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
               >
                 <option>Wedding &amp; Trousseau Return Gifts</option>
                 <option>Corporate Festive &amp; Executive Gifting</option>
@@ -333,7 +337,7 @@ export function LightGiftsShopView() {
             <button
               type="submit"
               disabled={submitting}
-              className="inline-flex w-full items-center justify-center gap-2 bg-[#B89B72] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E] disabled:opacity-60"
+              className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#B89B72] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E] disabled:opacity-60"
             >
               {submitting ? "Sending Request..." : "Request Bulk Quote"}
               <ArrowRight className="h-4 w-4" />
@@ -347,10 +351,10 @@ export function LightGiftsShopView() {
 
 export function LightAboutAndCraftView() {
   return (
-    <div className="bg-[#FFFFFF] text-[#222222]">
+    <div className="bg-[#FFFFFF] text-[#222222] w-full max-w-full">
       {/* Warm Ivory Hero */}
-      <section className="bg-[#F8F5F0] border-b border-[#EFEAE1] py-14 md:py-20">
-        <div className="site-container grid items-center gap-10 lg:grid-cols-[0.95fr_1.05fr]">
+      <section className="bg-[#F8F5F0] border-b border-[#EFEAE1] py-12 sm:py-16 md:py-20">
+        <div className="site-container grid grid-cols-1 items-center gap-8 sm:gap-10 lg:grid-cols-[0.95fr_1.05fr]">
           <div className="aspect-[4/5] overflow-hidden border border-[#E8E1D7] bg-white">
             <img
               src={SHOWCASE_IMAGES.atelier}
@@ -362,10 +366,10 @@ export function LightAboutAndCraftView() {
             <p className="text-[11px] font-semibold uppercase tracking-[0.26em] text-[#B89B72]">
               Udaipur, Rajasthan · Est. Heritage
             </p>
-            <h1 className="mt-3 font-display text-4xl leading-[1.08] text-[#222222] sm:text-5xl md:text-6xl">
+            <h1 className="mt-2.5 font-display text-[clamp(1.85rem,4.5vw,3.75rem)] leading-[1.08] text-[#222222]">
               From Raw Quarry Blocks to Quiet Everyday Heirlooms
             </h1>
-            <p className="mt-5 text-sm leading-7 text-[#6E6A64] sm:text-base">
+            <p className="mt-4 text-sm leading-7 text-[#6E6A64] sm:text-base">
               Born in Udaipur — India’s enduring city of stone — Citrine Marbles brings over 15 years
               of artisanal marble shaping and architectural sourcing directly into modern residences,
               powder rooms, and celebratory moments.
@@ -375,18 +379,18 @@ export function LightAboutAndCraftView() {
               and sacred urli is cut from solid natural stone blocks so the mineral veining belongs
               uniquely to your home.
             </p>
-            <div className="mt-8 grid grid-cols-3 gap-4 border-t border-[#E8E1D7] pt-6">
+            <div className="mt-7 grid grid-cols-3 gap-3 sm:gap-4 border-t border-[#E8E1D7] pt-6">
               <div>
-                <p className="font-display text-3xl text-[#222222]">15+</p>
-                <p className="text-xs text-[#6E6A64]">Years Stone Heritage</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#222222]">15+</p>
+                <p className="text-[11px] sm:text-xs text-[#6E6A64]">Years Stone Heritage</p>
               </div>
               <div>
-                <p className="font-display text-3xl text-[#222222]">100%</p>
-                <p className="text-xs text-[#6E6A64]">Solid Carved Stone</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#222222]">100%</p>
+                <p className="text-[11px] sm:text-xs text-[#6E6A64]">Solid Carved Stone</p>
               </div>
               <div>
-                <p className="font-display text-3xl text-[#222222]">4.8★</p>
-                <p className="text-xs text-[#6E6A64]">Safe Delivery Score</p>
+                <p className="font-display text-2xl sm:text-3xl text-[#222222]">4.8★</p>
+                <p className="text-[11px] sm:text-xs text-[#6E6A64]">Safe Delivery Score</p>
               </div>
             </div>
           </div>
@@ -394,21 +398,21 @@ export function LightAboutAndCraftView() {
       </section>
 
       {/* 4-Stage Process Grid */}
-      <section className="site-container py-16 md:py-24">
+      <section className="site-container py-12 sm:py-16 md:py-24">
         <div className="max-w-2xl">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B89B72]">
             The Journey of Each Piece
           </p>
-          <h2 className="mt-2 font-display text-3xl text-[#222222] sm:text-4xl md:text-5xl">
+          <h2 className="mt-2 font-display text-[clamp(1.7rem,3.4vw,3rem)] text-[#222222]">
             How Citrine Marbles Crafts Every Object
           </h2>
         </div>
 
-        <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-8 sm:mt-10 grid grid-cols-1 gap-5 sm:gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {CRAFT_PILLARS.map((pillar) => (
             <article
               key={pillar.step}
-              className="border border-[#EFEAE1] bg-[#FAF8F4] p-6 transition-colors hover:border-[#B89B72]"
+              className="border border-[#EFEAE1] bg-[#FAF8F4] p-5 sm:p-6 transition-colors hover:border-[#B89B72]"
             >
               <span className="font-display text-3xl text-[#B89B72]">{pillar.step}</span>
               <h3 className="mt-3 font-display text-2xl text-[#222222]">{pillar.title}</h3>
@@ -422,11 +426,11 @@ export function LightAboutAndCraftView() {
       </section>
 
       {/* Quality & Breakage-Free Standards Strip */}
-      <section className="bg-[#F8F5F0] border-t border-[#EFEAE1] py-14 md:py-20">
-        <div className="site-container flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+      <section className="bg-[#F8F5F0] border-t border-[#EFEAE1] py-12 sm:py-16 md:py-20">
+        <div className="site-container flex flex-col items-start justify-between gap-6 sm:gap-8 lg:flex-row lg:items-center">
           <div className="max-w-2xl">
             <Award className="h-7 w-7 text-[#B89B72]" />
-            <h2 className="mt-3 font-display text-3xl text-[#222222] sm:text-4xl">
+            <h2 className="mt-3 font-display text-[clamp(1.65rem,3.2vw,2.6rem)] text-[#222222]">
               Engineered for Zero-Damage Transit Across India
             </h2>
             <p className="mt-3 text-sm leading-7 text-[#6E6A64]">
@@ -435,7 +439,7 @@ export function LightAboutAndCraftView() {
           </div>
           <Link
             to="/shop"
-            className="inline-flex items-center gap-2 bg-[#B89B72] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
+            className="inline-flex min-h-[48px] w-full sm:w-auto items-center justify-center gap-2 bg-[#B89B72] px-7 py-4 text-xs font-semibold uppercase tracking-[0.16em] text-white hover:bg-[#A6885E]"
           >
             Explore the Collection
             <ArrowRight className="h-4 w-4" />
@@ -500,29 +504,29 @@ export function LightContactView() {
   };
 
   return (
-    <div className="bg-[#FFFFFF] text-[#222222]">
+    <div className="bg-[#FFFFFF] text-[#222222] w-full max-w-full">
       {/* Bright Ivory Contact Header */}
-      <section className="border-b border-[#EFEAE1] bg-[#F8F5F0] py-12 md:py-16">
+      <section className="border-b border-[#EFEAE1] bg-[#F8F5F0] py-10 sm:py-12 md:py-16">
         <div className="site-container max-w-3xl text-center">
           <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-[#B89B72]">
             Showroom &amp; Concierge
           </p>
-          <h1 className="mt-2 font-display text-4xl text-[#222222] sm:text-5xl md:text-6xl">
+          <h1 className="mt-2 font-display text-[clamp(1.85rem,4.5vw,3.75rem)] leading-tight text-[#222222]">
             Visit Our Showroom or Speak With Us
           </h1>
-          <p className="mx-auto mt-3 max-w-2xl text-sm leading-7 text-[#6E6A64] sm:text-base">
+          <p className="mx-auto mt-3 max-w-2xl text-sm leading-6 sm:leading-7 text-[#6E6A64] sm:text-base">
             Connect directly with our Udaipur marble specialists for home decor orders, custom
             architectural slabs, or bulk wedding &amp; corporate gifting.
           </p>
         </div>
       </section>
 
-      {/* Clean Bright Two-Column Contact Layout */}
-      <section className="site-container py-12 md:py-16">
-        <div className="grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      {/* Clean Bright Single-Column Mobile -> Two-Column Desktop Contact Layout */}
+      <section className="site-container py-10 sm:py-12 md:py-16">
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
           {/* Left Column: Address, Phone/WhatsApp, Email, Hours */}
           <div className="space-y-5">
-            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6">
+            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B89B72]">
@@ -532,21 +536,21 @@ export function LightContactView() {
                     Citrine Marbles Udaipur
                   </h2>
                 </div>
-                <MapPin className="h-5 w-5 text-[#B89B72]" />
+                <MapPin className="h-5 w-5 shrink-0 text-[#B89B72]" />
               </div>
               <p className="mt-3 text-sm leading-6 text-[#6E6A64]">{showroomAddress}</p>
               <a
                 href={directionsUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-4 inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#B89B72] hover:text-[#222222]"
+                className="mt-3 inline-flex min-h-[44px] items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-[#B89B72] hover:text-[#222222]"
               >
                 Open Directions in Maps
                 <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </article>
 
-            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6">
+            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B89B72]">
@@ -556,21 +560,20 @@ export function LightContactView() {
                     Concierge Desk
                   </h2>
                 </div>
-                <Phone className="h-5 w-5 text-[#B89B72]" />
+                <Phone className="h-5 w-5 shrink-0 text-[#B89B72]" />
               </div>
-              <div className="mt-4 space-y-2.5 text-sm text-[#6E6A64]">
+              <div className="mt-3 space-y-1 text-sm text-[#6E6A64]">
                 {contactPhone && (
                   <p>
-                    Phone:{" "}
-                    <a href={`tel:${contactPhone}`} className="font-medium text-[#222222] hover:text-[#B89B72]">
-                      {contactPhone}
+                    <a href={`tel:${contactPhone}`} className="inline-flex min-h-[44px] items-center font-medium text-[#222222] hover:text-[#B89B72]">
+                      Phone: {contactPhone}
                     </a>
                   </p>
                 )}
-                <p className="flex items-center gap-2">
-                  <Mail className="h-4 w-4 text-[#B89B72]" />
-                  <a href={`mailto:${contactEmail}`} className="font-medium text-[#222222] hover:text-[#B89B72]">
-                    {contactEmail}
+                <p>
+                  <a href={`mailto:${contactEmail}`} className="inline-flex min-h-[44px] items-center gap-2 font-medium text-[#222222] hover:text-[#B89B72] break-all">
+                    <Mail className="h-4 w-4 shrink-0 text-[#B89B72]" />
+                    <span>{contactEmail}</span>
                   </a>
                 </p>
               </div>
@@ -578,14 +581,14 @@ export function LightContactView() {
                 href={whatsappUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="mt-5 inline-flex w-full items-center justify-center gap-2 bg-[#B89B72] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#A6885E]"
+                className="mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 bg-[#B89B72] px-5 py-3 text-xs font-semibold uppercase tracking-[0.16em] text-white transition-colors hover:bg-[#A6885E]"
               >
                 <MessageCircle className="h-4 w-4" />
                 Chat on WhatsApp Concierge
               </a>
             </article>
 
-            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-6">
+            <article className="border border-[#EFEAE1] bg-[#FAF8F4] p-5 sm:p-6">
               <div className="flex items-start justify-between gap-4">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#B89B72]">
@@ -595,7 +598,7 @@ export function LightContactView() {
                     Monday – Saturday
                   </h2>
                 </div>
-                <Clock className="h-5 w-5 text-[#B89B72]" />
+                <Clock className="h-5 w-5 shrink-0 text-[#B89B72]" />
               </div>
               <p className="mt-2 text-sm text-[#6E6A64]">
                 10:00 AM – 7:30 PM IST · Sundays by Private Appointment
@@ -603,17 +606,17 @@ export function LightContactView() {
             </article>
           </div>
 
-          {/* Right Column: Clean Light Inquiry Form + Light-Styled Embedded Google Map */}
-          <div className="space-y-8">
+          {/* Right Column: Clean Light Inquiry Form + Embedded Google Map */}
+          <div className="space-y-6 sm:space-y-8 min-w-0">
             <form
               onSubmit={handleSubmit}
-              className="border border-[#EFEAE1] bg-[#FFFFFF] p-6 sm:p-8 shadow-sm space-y-5"
+              className="border border-[#EFEAE1] bg-[#FFFFFF] p-5 sm:p-8 shadow-sm space-y-5"
             >
               <div>
                 <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-[#B89B72]">
                   Send an Inquiry
                 </p>
-                <h2 className="mt-1 font-display text-3xl text-[#222222]">
+                <h2 className="mt-1 font-display text-2xl sm:text-3xl text-[#222222]">
                   How Can We Assist You?
                 </h2>
               </div>
@@ -630,7 +633,7 @@ export function LightContactView() {
                         key={type}
                         type="button"
                         onClick={() => setInquiryType(type)}
-                        className={`border px-3.5 py-2 text-xs font-medium transition-colors ${
+                        className={`min-h-[44px] border px-3.5 py-2 text-xs font-medium transition-colors ${
                           active
                             ? "border-[#B89B72] bg-[#B89B72] text-white"
                             : "border-[#E2DAD0] bg-[#FAF8F4] text-[#222222] hover:border-[#B89B72]"
@@ -654,7 +657,7 @@ export function LightContactView() {
                     value={name}
                     onChange={(e) => setName(e.target.value)}
                     placeholder="Ananya Sharma"
-                    className="mt-1.5 w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                    className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                   />
                 </div>
                 <div>
@@ -668,7 +671,7 @@ export function LightContactView() {
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
                     placeholder="you@domain.com"
-                    className="mt-1.5 w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                    className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                   />
                 </div>
               </div>
@@ -682,7 +685,7 @@ export function LightContactView() {
                   value={phone}
                   onChange={(e) => setPhone(e.target.value)}
                   placeholder="+91 98..."
-                  className="mt-1.5 w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
+                  className="mt-1.5 min-h-[44px] w-full border border-[#E2DAD0] bg-white px-3.5 py-2.5 text-sm outline-none focus:border-[#B89B72]"
                 />
               </div>
 
@@ -705,20 +708,20 @@ export function LightContactView() {
               <button
                 type="submit"
                 disabled={submitting}
-                className="inline-flex w-full items-center justify-center gap-2 bg-[#B89B72] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E] disabled:opacity-60"
+                className="inline-flex min-h-[48px] w-full items-center justify-center gap-2 bg-[#B89B72] px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.18em] text-white transition-colors hover:bg-[#A6885E] disabled:opacity-60"
               >
                 {submitting ? "Sending Inquiry..." : "Submit Inquiry"}
                 <ArrowRight className="h-4 w-4" />
               </button>
             </form>
 
-            {/* Clean Light-Styled Google Map Embed */}
+            {/* Clean Light-Styled Embedded Google Map */}
             <div className="overflow-hidden border border-[#EFEAE1] bg-[#FAF8F4]">
               <iframe
                 title="Citrine Marbles Showroom Map"
                 src={mapEmbedUrl}
                 loading="lazy"
-                className="h-72 w-full border-0 grayscale-[25%] contrast-[96%]"
+                className="h-64 sm:h-72 w-full border-0 grayscale-[25%] contrast-[96%]"
                 referrerPolicy="no-referrer-when-downgrade"
               />
             </div>

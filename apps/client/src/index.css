@@ -122,15 +122,20 @@ html[data-heading-scale="1.1"] {
 }
 
 @layer base {
-  * {
+  *,
+  *::before,
+  *::after {
     @apply border-border;
+    box-sizing: border-box;
   }
 
   html {
     font-size: var(--store-base-size);
+    max-width: 100%;
+    overflow-x: hidden;
+    overflow-x: clip;
     scroll-behavior: smooth;
     scroll-padding-top: 5rem;
-    scroll-snap-type: y proximity;
   }
 
   body {
@@ -138,8 +143,18 @@ html[data-heading-scale="1.1"] {
     font-family: var(--store-body-font);
     font-weight: 400;
     margin: 0;
-    min-width: 320px;
+    max-width: 100%;
+    min-width: 0;
+    overflow-x: hidden;
+    overflow-x: clip;
     text-rendering: optimizeLegibility;
+  }
+
+  img,
+  video,
+  svg,
+  iframe {
+    max-width: 100%;
   }
 
   button,
@@ -172,9 +187,11 @@ html[data-heading-scale="1.1"] {
   }
 
   .site-container {
-    width: min(calc(100% - 2rem), 1320px);
+    width: 100%;
+    max-width: 1320px;
     min-width: 0;
     margin-inline: auto;
+    padding-inline: clamp(1rem, 3vw, 2rem);
   }
 
   .announcement {
@@ -4888,4 +4905,26 @@ html[data-heading-scale="1.1"] {
 .newsletter-section {
   background: #f8f5f0 !important;
   color: #222222 !important;
+}
+
+/* Responsive Touch & Utility Guards */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+@media (max-width: 639px) {
+  .light-product-card:hover {
+    transform: none;
+  }
+
+  .light-sale-pill {
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    padding: 0.2rem 0.45rem;
+  }
 }
