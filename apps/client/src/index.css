@@ -4,45 +4,45 @@
 @custom-variant dark (&:is(.dark *));
 
 :root {
-  --background: #f8f6f2;
-  --foreground: #121212;
+  --background: #ffffff;
+  --foreground: #222222;
   --card: #ffffff;
-  --card-foreground: #121212;
+  --card-foreground: #222222;
   --popover: #ffffff;
-  --popover-foreground: #121212;
-  --primary: #c8a45d;
-  --primary-foreground: #121212;
-  --secondary: #f2efe9;
-  --secondary-foreground: #121212;
-  --muted: #f2efe9;
-  --muted-foreground: #666057;
-  --accent: #c8a45d;
-  --accent-foreground: #121212;
+  --popover-foreground: #222222;
+  --primary: #b89b72;
+  --primary-foreground: #ffffff;
+  --secondary: #f8f5f0;
+  --secondary-foreground: #222222;
+  --muted: #f8f5f0;
+  --muted-foreground: #6e6a64;
+  --accent: #b89b72;
+  --accent-foreground: #ffffff;
   --destructive: #a64639;
   --destructive-foreground: #ffffff;
-  --border: #e3ddd2;
-  --input: #dfd8cb;
-  --ring: #c8a45d;
-  --chart-1: #c8a45d;
-  --chart-2: #8b7355;
+  --border: #e8e1d7;
+  --input: #e2dad0;
+  --ring: #b89b72;
+  --chart-1: #b89b72;
+  --chart-2: #6e6a64;
   --chart-3: #6f7a69;
-  --chart-4: #b48b68;
-  --chart-5: #121212;
-  --sidebar: #121212;
-  --sidebar-foreground: #f8f6f2;
-  --sidebar-primary: #c8a45d;
-  --sidebar-primary-foreground: #121212;
-  --sidebar-accent: #252320;
-  --sidebar-accent-foreground: #f8f6f2;
-  --sidebar-border: #35312c;
-  --sidebar-ring: #c8a45d;
+  --chart-4: #d6c3a5;
+  --chart-5: #222222;
+  --sidebar: #f8f5f0;
+  --sidebar-foreground: #222222;
+  --sidebar-primary: #b89b72;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #efece6;
+  --sidebar-accent-foreground: #222222;
+  --sidebar-border: #e5ddd1;
+  --sidebar-ring: #b89b72;
   --store-heading-font: "Cormorant Garamond", "Playfair Display", Georgia, serif;
   --store-body-font: "Plus Jakarta Sans", "Inter", ui-sans-serif, system-ui, sans-serif;
   --store-base-size: 16px;
-  --hero-title-size: clamp(3.3rem, 5.6vw, 5.6rem);
-  --display-title-size: clamp(3rem, 5.8vw, 5.5rem);
-  --section-title-size: clamp(2.4rem, 4vw, 4.1rem);
-  --radius: 0.15rem;
+  --hero-title-size: clamp(2.85rem, 5.2vw, 4.75rem);
+  --display-title-size: clamp(2.5rem, 4.8vw, 4.4rem);
+  --section-title-size: clamp(2.1rem, 3.4vw, 3.25rem);
+  --radius: 0.25rem;
 }
 
 html[data-heading-scale="0.9"] {
@@ -155,8 +155,8 @@ html[data-heading-scale="1.1"] {
   }
 
   ::selection {
-    background: #c9b99a;
-    color: #2e2923;
+    background: #efe6d8;
+    color: #222222;
   }
 }
 
@@ -4058,34 +4058,36 @@ html[data-heading-scale="1.1"] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
-  gap: 2rem;
+  gap: 1.5rem;
   max-width: 70rem;
   margin-inline: auto;
-  border: 1px solid rgba(201, 185, 154, .55);
-  background: rgba(51, 43, 35, .98);
-  box-shadow: 0 28px 80px rgba(46, 41, 35, .28);
-  padding: clamp(1.25rem, 3vw, 2rem);
-  color: white;
+  border: 1px solid #e2dad0;
+  background: rgba(255, 255, 255, .98);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 24px 60px -24px rgba(34, 34, 34, .22);
+  padding: clamp(1.15rem, 2.5vw, 1.75rem);
+  color: #222222;
 }
 
 .analytics-consent h2 {
-  margin-top: .4rem;
+  margin-top: .35rem;
   font-family: var(--store-heading-font);
-  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  font-size: clamp(1.5rem, 2.6vw, 2rem);
+  color: #222222;
 }
 
 .analytics-consent p:not(.eyebrow) {
   max-width: 52rem;
-  margin-top: .65rem;
-  color: rgba(255, 255, 255, .7);
-  font-size: .86rem;
-  line-height: 1.7;
+  margin-top: .5rem;
+  color: #6e6a64;
+  font-size: .84rem;
+  line-height: 1.65;
 }
 
 .analytics-consent a {
   display: inline-block;
-  margin-top: .7rem;
-  color: #e4d7c1;
+  margin-top: .6rem;
+  color: #b89b72;
   font-size: .78rem;
   text-decoration: underline;
   text-underline-offset: .2rem;
@@ -4099,9 +4101,9 @@ html[data-heading-scale="1.1"] {
 }
 
 .analytics-consent-actions button:first-child {
-  border-color: rgba(255, 255, 255, .28);
-  background: transparent;
-  color: white;
+  border-color: #dfd6c9;
+  background: #f8f5f0;
+  color: #222222;
 }
 
 .analytics-privacy-note {
@@ -4757,4 +4759,133 @@ html[data-heading-scale="1.1"] {
   .analytics-funnel-value {
     justify-content: space-between;
   }
+}
+
+/* ============================================
+   Citrine Marbles — Light Luxury Boutique Layer
+   ============================================ */
+.light-trust-bar {
+  background: #efece6;
+  color: #46423d;
+  border-bottom: 1px solid rgba(184, 155, 114, 0.22);
+}
+
+.light-sticky-header {
+  position: sticky;
+  top: 0;
+  z-index: 45;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid #ece6dd;
+  transition: box-shadow 0.25s ease, background-color 0.25s ease;
+}
+
+.light-sticky-header.is-scrolled {
+  box-shadow: 0 10px 30px -22px rgba(34, 34, 34, 0.22);
+}
+
+.light-product-card {
+  background: #ffffff;
+  border: 1px solid #eee8df;
+  transition: border-color 0.3s ease, box-shadow 0.35s ease, transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light-product-card:hover {
+  border-color: rgba(184, 155, 114, 0.6);
+  box-shadow: 0 18px 40px -24px rgba(34, 34, 34, 0.16);
+  transform: translateY(-2px);
+}
+
+.light-product-media {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  overflow: hidden;
+  background: #f8f5f0;
+}
+
+.light-product-img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+}
+
+.light-product-img-secondary {
+  opacity: 0;
+}
+
+.light-product-card:hover .light-product-img-primary {
+  transform: scale(1.05);
+}
+
+.light-product-card:hover .light-product-img-secondary {
+  opacity: 1;
+  transform: scale(1.05);
+}
+
+.light-sale-pill {
+  background: #b89b72;
+  color: #ffffff;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.6rem;
+}
+
+.light-collection-card {
+  position: relative;
+  overflow: hidden;
+  background: #f8f5f0;
+  border: 1px solid #ece5da;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.light-collection-card:hover {
+  border-color: rgba(184, 155, 114, 0.65);
+  box-shadow: 0 16px 34px -24px rgba(34, 34, 34, 0.18);
+  transform: translateY(-2px);
+}
+
+.light-collection-card img {
+  transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.light-collection-card:hover img {
+  transform: scale(1.05);
+}
+
+.light-footer {
+  background: #f3efea !important;
+  color: #222222 !important;
+  border-top: 1px solid #e6dfd3;
+}
+
+.light-footer .footer-heading {
+  color: #222222;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.light-footer .footer-links a,
+.light-footer .footer-links button,
+.light-footer .footer-links span {
+  color: #6e6a64;
+  font-size: 0.86rem;
+}
+
+.light-footer .footer-links a:hover,
+.light-footer .footer-links button:hover {
+  color: #222222;
+}
+
+/* Override any residual dark section rules from prior theme on Light pages */
+.craftsmanship-callout,
+.newsletter-section {
+  background: #f8f5f0 !important;
+  color: #222222 !important;
 }
